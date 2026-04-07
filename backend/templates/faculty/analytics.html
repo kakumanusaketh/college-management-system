@@ -1,0 +1,61 @@
+{% extends "faculty/base.html" %}
+{% block title %}Attendance Analytics — CMS{% endblock %}
+{% block content %}
+<h2 class="fw-bold mb-1"><i class="bi bi-graph-up me-2 text-primary"></i>Attendance Analytics</h2>
+<small class="text-secondary">View attendance percentage per student</small>
+
+<div class="card border-0 shadow-sm mb-4 mt-4">
+    <div class="card-body">
+        <form method="GET" class="row g-3 align-items-end">
+            <div class="col-md-8">
+                <label for="course_id" class="form-label fw-semibold">Select Course</label>
+                <select name="course_id" id="course_id" class="form-select" required>
+                    <option value="">— Select Course —</option>
+                    {% for c in courses %}
+                        <option value="{{ c['id'] }}" {% if selected_course == c['id'] %}selected{% endif %}>{{ c['name'] }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-4">
+                <button type="submit" class="btn btn-primary w-100 py-2"><i class="bi bi-bar-chart-line me-1"></i>Show Analytics</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% if analytics %}
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr><th>#</th><th>Student Name</th><th>Username</th><th class="text-center">Total</th><th class="text-center">Present</th><th class="text-center">Absent</th><th style="min-width:180px">Attendance %</th></tr>
+                </thead>
+                <tbody>
+                    {% for s in analytics %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td class="fw-medium">{{ s.name }}</td>
+                        <td><code>{{ s.username }}</code></td>
+                        <td class="text-center">{{ s.total }}</td>
+                        <td class="text-center text-success fw-semibold">{{ s.present }}</td>
+                        <td class="text-center text-danger fw-semibold">{{ s.total - s.present }}</td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <div class="progress flex-grow-1 me-2" style="height:8px;">
+                                    <div class="progress-bar {% if s.pct >= 75 %}bg-success{% elif s.pct >= 50 %}bg-warning{% else %}bg-danger{% endif %}" style="width:{{ s.pct }}%"></div>
+                                </div>
+                                <span class="fw-bold small {% if s.pct >= 75 %}text-success{% elif s.pct >= 50 %}text-warning{% else %}text-danger{% endif %}">{{ s.pct }}%</span>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% elif selected_course %}
+<div class="text-center py-5"><i class="bi bi-clipboard-data display-1 text-secondary"></i><p class="mt-3 text-secondary">No attendance data available for this course yet.</p></div>
+{% endif %}
+{% endblock %}

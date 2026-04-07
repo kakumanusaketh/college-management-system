@@ -1,0 +1,42 @@
+{# Faculty sidebar layout #}
+{% extends "base.html" %}
+
+{% block layout %}
+<div class="d-flex">
+    <aside class="sidebar sidebar-faculty d-none d-lg-block">
+        <div class="sidebar-header sidebar-header-faculty">
+            <i class="bi bi-person-workspace me-2"></i>Faculty Portal
+        </div>
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('faculty.dashboard') }}" class="sidebar-link {% if request.endpoint == 'faculty.dashboard' %}active{% endif %}">
+                <i class="bi bi-speedometer2"></i> Dashboard
+            </a>
+            <a href="{{ url_for('faculty.attendance') }}" class="sidebar-link {% if request.endpoint == 'faculty.attendance' %}active{% endif %}">
+                <i class="bi bi-clipboard-check"></i> Mark Attendance
+            </a>
+            <a href="{{ url_for('faculty.analytics') }}" class="sidebar-link {% if request.endpoint == 'faculty.analytics' %}active{% endif %}">
+                <i class="bi bi-graph-up"></i> Analytics
+            </a>
+            <a href="{{ url_for('faculty.marks') }}" class="sidebar-link {% if request.endpoint in ['faculty.marks','faculty.marks_save'] %}active{% endif %}">
+                <i class="bi bi-journal-text"></i> Marks
+            </a>
+            <a href="{{ url_for('faculty.assignments') }}" class="sidebar-link {% if request.endpoint in ['faculty.assignments','faculty.assignments_add','faculty.assignment_submissions'] %}active{% endif %}">
+                <i class="bi bi-file-earmark-text"></i> Assignments
+            </a>
+            <a href="{{ url_for('faculty.announcements') }}" class="sidebar-link {% if request.endpoint in ['faculty.announcements','faculty.announcements_add'] %}active{% endif %}">
+                <i class="bi bi-megaphone"></i> Announcements
+            </a>
+            <a href="{{ url_for('faculty.library') }}" class="sidebar-link {% if request.endpoint == 'faculty.library' %}active{% endif %}">
+                <i class="bi bi-book"></i> Library
+            </a>
+            <hr class="sidebar-divider">
+            <a href="{{ url_for('faculty.logout') }}" class="sidebar-link text-danger">
+                <i class="bi bi-box-arrow-right"></i> Logout
+            </a>
+        </nav>
+    </aside>
+    <main class="main-content flex-grow-1 py-4 px-4">
+        {% block content %}{% endblock %}
+    </main>
+</div>
+{% endblock %}

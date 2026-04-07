@@ -1,0 +1,87 @@
+{% extends "admin/base.html" %}
+{% block title %}Admin Dashboard — CMS{% endblock %}
+{% block content %}
+<h2 class="fw-bold mb-1"><i class="bi bi-speedometer2 me-2 text-primary"></i>Admin Dashboard</h2>
+<small class="text-secondary">System overview and management</small>
+
+<!-- Stat Cards -->
+<div class="row g-3 mt-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <div class="card stat-card border-0 text-center py-4">
+            <div class="stat-icon mx-auto mb-2"><i class="bi bi-people-fill"></i></div>
+            <h2 class="fw-bold mb-0">{{ stats.students }}</h2>
+            <small class="text-secondary">Students</small>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card stat-card border-0 text-center py-4">
+            <div class="stat-icon mx-auto mb-2" style="background:rgba(16,185,129,.12);color:#10b981;"><i class="bi bi-person-workspace"></i></div>
+            <h2 class="fw-bold mb-0">{{ stats.faculty }}</h2>
+            <small class="text-secondary">Faculty</small>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card stat-card border-0 text-center py-4">
+            <div class="stat-icon mx-auto mb-2" style="background:rgba(245,158,11,.12);color:#f59e0b;"><i class="bi bi-journal-bookmark-fill"></i></div>
+            <h2 class="fw-bold mb-0">{{ stats.courses }}</h2>
+            <small class="text-secondary">Courses</small>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card stat-card border-0 text-center py-4">
+            <div class="stat-icon mx-auto mb-2" style="background:rgba(139,92,246,.12);color:#8b5cf6;"><i class="bi bi-clipboard-check-fill"></i></div>
+            <h2 class="fw-bold mb-0">{{ stats.regs }}</h2>
+            <small class="text-secondary">Registrations</small>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row g-3 mb-4">
+    <div class="col-auto"><a href="{{ url_for('admin.students_add') }}" class="btn btn-outline-primary"><i class="bi bi-person-plus me-1"></i>Add Student</a></div>
+    <div class="col-auto"><a href="{{ url_for('admin.faculty_add') }}" class="btn btn-outline-success"><i class="bi bi-person-plus me-1"></i>Add Faculty</a></div>
+    <div class="col-auto"><a href="{{ url_for('admin.courses_add') }}" class="btn btn-outline-warning"><i class="bi bi-journal-plus me-1"></i>Add Course</a></div>
+</div>
+
+<div class="row g-4">
+    <!-- Recent Students -->
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-transparent border-0 pt-3 d-flex justify-content-between align-items-center">
+                <h5 class="fw-semibold mb-0"><i class="bi bi-people me-2"></i>Recent Students</h5>
+                <a href="{{ url_for('admin.students_list') }}" class="btn btn-sm btn-outline-primary">View All</a>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light"><tr><th>#</th><th>Name</th><th>Username</th><th>Email</th></tr></thead>
+                        <tbody>
+                            {% for s in recent_students %}
+                            <tr><td>{{ s['id'] }}</td><td>{{ s['name'] }}</td><td><code>{{ s['username'] }}</code></td><td>{{ s['email'] }}</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Recent Announcements -->
+    <div class="col-lg-5">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-transparent border-0 pt-3">
+                <h5 class="fw-semibold mb-0"><i class="bi bi-megaphone me-2"></i>Recent Announcements</h5>
+            </div>
+            <div class="card-body">
+                {% for a in recent_announcements %}
+                <div class="mb-3 pb-3 {% if not loop.last %}border-bottom{% endif %}">
+                    <h6 class="fw-semibold mb-1">{{ a['title'] }}</h6>
+                    <small class="text-muted">{{ a['created_by'] }} · {{ a['date'] }}</small>
+                </div>
+                {% else %}
+                <p class="text-muted">No announcements yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

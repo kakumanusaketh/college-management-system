@@ -1,0 +1,89 @@
+{% extends "student/base.html" %}
+{% block title %}My Fees — CMS{% endblock %}
+{% block content %}
+<h2 class="fw-bold mb-1"><i class="bi bi-cash-stack me-2 text-primary"></i>My Fees</h2>
+<small class="text-secondary">View your fee summary and payment history</small>
+
+<div class="row g-4 mt-2 mb-4">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm text-center py-3">
+            <h6 class="text-uppercase text-muted mb-1">Total Fee</h6>
+            <h3 class="fw-bold mb-0">₹ {{ "{:,.2f}".format(fee_summary['total_fee']) }}</h3>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm text-center py-3">
+            <h6 class="text-uppercase text-success mb-1">Paid Amount</h6>
+            <h3 class="fw-bold text-success mb-0">₹ {{ "{:,.2f}".format(fee_summary['paid_amount']) }}</h3>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm text-center py-3">
+            <h6 class="text-uppercase text-danger mb-1">Pending Amount</h6>
+            <h3 class="fw-bold text-danger mb-0">₹ {{ "{:,.2f}".format(fee_summary['pending_amount']) }}</h3>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="fw-bold mb-3">Make Payment</h5>
+                <form method="POST" action="{{ url_for('student.pay_fee') }}">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Amount (₹)</label>
+                        <input type="number" name="amount" class="form-control" max="{{ fee_summary['pending_amount'] }}" step="0.01" required {% if fee_summary['pending_amount'] <= 0 %}disabled{% endif %}>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Payment Method</label>
+                        <select name="payment_method" class="form-select" required {% if fee_summary['pending_amount'] <= 0 %}disabled{% endif %}>
+                            <option value="Credit Card">Credit Card</option>
+                            <option value="Debit Card">Debit Card</option>
+                            <option value="Net Banking">Net Banking</option>
+                            <option value="UPI">UPI</option>
+                        </select>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Description (Optional)</label>
+                        <input type="text" name="description" class="form-control" {% if fee_summary['pending_amount'] <= 0 %}disabled{% endif %}>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100" {% if fee_summary['pending_amount'] <= 0 %}disabled{% endif %}>
+                        <i class="bi bi-wallet2 me-1"></i> Pay Now
+                    </button>
+                    {% if fee_summary['pending_amount'] <= 0 %}
+                    <div class="text-center mt-2 text-success"><small><i class="bi bi-check-circle me-1"></i>All dues cleared!</small></div>
+                    {% endif %}
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-8">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body p-0">
+                <h5 class="fw-bold p-3 mb-0 border-bottom">Payment History</h5>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr><th>Date</th><th>Amount</th><th>Method</th><th>Description</th></tr>
+                        </thead>
+                        <tbody>
+                            {% for p in payments %}
+                            <tr>
+                                <td><span class="badge bg-secondary bg-opacity-10 text-secondary"><i class="bi bi-calendar3 me-1"></i>{{ p['payment_date'][:10] }}</span></td>
+                                <td class="fw-semibold text-success">+ ₹{{ "{:,.2f}".format(p['amount']) }}</td>
+                                <td>{{ p['payment_method'] }}</td>
+                                <td class="text-muted"><small>{{ p['description'] }}</small></td>
+                            </tr>
+                            {% else %}
+                            <tr><td colspan="4" class="text-center py-4 text-muted">No payments made yet.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

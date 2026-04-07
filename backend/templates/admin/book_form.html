@@ -1,0 +1,30 @@
+{% extends "admin/base.html" %}
+{% block title %}Add Book — CMS{% endblock %}
+{% block content %}
+<h2 class="fw-bold mb-4"><i class="bi bi-journal-plus me-2 text-primary"></i>Add Book</h2>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-4">
+        <form method="POST" action="{{ url_for('admin.library_add') }}">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Book Title</label>
+                    <input type="text" class="form-control" name="title" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Author</label>
+                    <input type="text" class="form-control" name="author" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">Total Copies</label>
+                    <input type="number" class="form-control" name="copies" min="1" required>
+                </div>
+            </div>
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn btn-primary px-4"><i class="bi bi-check-lg me-1"></i>Save Book</button>
+                <a href="{{ url_for('admin.library') }}" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

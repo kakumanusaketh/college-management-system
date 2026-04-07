@@ -1,0 +1,180 @@
+/* ═══════════════════════════════════════════════════════
+   College Management System — Custom Styles
+   ═══════════════════════════════════════════════════════ */
+
+/* ── Tokens ────────────────────────────────────────────── */
+:root {
+    --clr-admin:    #6366f1;
+    --clr-faculty:  #10b981;
+    --clr-student:  #f59e0b;
+    --clr-bg:       #f0f2f8;
+    --clr-card:     #ffffff;
+    --clr-sidebar:  #1e1b4b;
+    --shadow-sm:    0 2px 8px rgba(0,0,0,.06);
+    --shadow-md:    0 4px 24px rgba(0,0,0,.10);
+    --radius:       1rem;
+    --sidebar-w:    260px;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--clr-bg);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+main, .main-content { flex: 1; }
+
+/* ── Navbar ────────────────────────────────────────────── */
+.cms-navbar {
+    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4338ca 100%);
+    box-shadow: var(--shadow-md);
+    padding: .6rem 0;
+    z-index: 1030;
+}
+.cms-navbar .navbar-brand { color: #fff; font-size: 1.35rem; letter-spacing: -.025em; }
+.cms-navbar .nav-link { color: rgba(255,255,255,.8); font-weight: 500; transition: color .2s; }
+.cms-navbar .nav-link:hover { color: #fff; }
+.text-danger-light { color: #fca5a5 !important; }
+.text-danger-light:hover { color: #f87171 !important; }
+.cms-navbar .navbar-toggler { border-color: rgba(255,255,255,.3); }
+.cms-navbar .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255,255,255,0.75%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* ── Footer ────────────────────────────────────────────── */
+.cms-footer { background: #1e1b4b; color: rgba(255,255,255,.6); }
+
+/* ── Hero Gradient ─────────────────────────────────────── */
+.hero-gradient {
+    background: linear-gradient(135deg, #312e81 0%, #4338ca 40%, #6366f1 80%, #818cf8 100%);
+    border-radius: var(--radius);
+}
+
+/* ══════════════════════════════════════════════════════════
+   SIDEBAR
+   ══════════════════════════════════════════════════════════ */
+.sidebar {
+    width: var(--sidebar-w);
+    min-height: calc(100vh - 56px);
+    background: var(--clr-sidebar);
+    flex-shrink: 0;
+    position: sticky;
+    top: 56px;
+    height: calc(100vh - 56px);
+    overflow-y: auto;
+}
+.sidebar-student { background: linear-gradient(180deg, #78350f 0%, #92400e 100%); }
+.sidebar-faculty { background: linear-gradient(180deg, #064e3b 0%, #065f46 100%); }
+
+.sidebar-header {
+    padding: 1.25rem 1.5rem;
+    font-weight: 700;
+    font-size: 1rem;
+    color: #fff;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+    letter-spacing: -.01em;
+}
+.sidebar-header-student { background: rgba(255,255,255,.05); }
+.sidebar-header-faculty { background: rgba(255,255,255,.05); }
+
+.sidebar-nav { padding: .75rem 0; }
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .65rem 1.5rem;
+    color: rgba(255,255,255,.7);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: .9rem;
+    transition: all .2s;
+    border-left: 3px solid transparent;
+}
+.sidebar-link:hover {
+    color: #fff;
+    background: rgba(255,255,255,.08);
+}
+.sidebar-link.active {
+    color: #fff;
+    background: rgba(255,255,255,.12);
+    border-left-color: #818cf8;
+}
+.sidebar-student .sidebar-link.active { border-left-color: #fbbf24; }
+.sidebar-faculty .sidebar-link.active { border-left-color: #34d399; }
+
+.sidebar-link i { font-size: 1.1rem; width: 24px; text-align: center; }
+.sidebar-divider { border-color: rgba(255,255,255,.1); margin: .5rem 1.5rem; }
+
+/* ── Role Cards (homepage) ─────────────────────────────── */
+.role-card {
+    background: var(--clr-card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+.role-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+
+.role-icon {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.75rem;
+}
+.role-icon-sm { width: 52px; height: 52px; font-size: 1.3rem; }
+.role-admin    .role-icon { background: linear-gradient(135deg, #6366f1, #818cf8); color: #fff; }
+.role-faculty  .role-icon { background: linear-gradient(135deg, #10b981, #34d399); color: #fff; }
+.role-student  .role-icon { background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #fff; }
+
+/* ── Buttons ───────────────────────────────────────────── */
+.btn-admin   { background: linear-gradient(135deg,#6366f1,#818cf8); color:#fff; border:none; border-radius:.5rem; transition:opacity .2s,transform .15s; }
+.btn-admin:hover   { opacity:.9; color:#fff; transform:translateY(-1px); }
+.btn-faculty { background: linear-gradient(135deg,#10b981,#34d399); color:#fff; border:none; border-radius:.5rem; transition:opacity .2s,transform .15s; }
+.btn-faculty:hover { opacity:.9; color:#fff; transform:translateY(-1px); }
+.btn-student { background: linear-gradient(135deg,#f59e0b,#fbbf24); color:#fff; border:none; border-radius:.5rem; transition:opacity .2s,transform .15s; }
+.btn-student:hover { opacity:.9; color:#fff; transform:translateY(-1px); }
+
+/* ── Login Card ────────────────────────────────────────── */
+.login-card { background: var(--clr-card); border-radius: var(--radius); box-shadow: var(--shadow-md); }
+
+/* ── Stat Cards ────────────────────────────────────────── */
+.stat-card {
+    background: var(--clr-card); border-radius: var(--radius);
+    box-shadow: var(--shadow-sm); transition: transform .2s;
+}
+.stat-card:hover { transform: translateY(-4px); }
+.stat-icon {
+    width: 48px; height: 48px; border-radius: .75rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.25rem;
+    background: rgba(99,102,241,.12); color: var(--clr-admin);
+}
+
+/* ── Tables ────────────────────────────────────────────── */
+.table thead th {
+    font-weight: 600; font-size: .8rem;
+    text-transform: uppercase; letter-spacing: .04em; color: #64748b;
+}
+
+/* ── Progress bars ─────────────────────────────────────── */
+.progress { border-radius: 1rem; background: #e2e8f0; }
+
+/* ── Cards ─────────────────────────────────────────────── */
+.card { border-radius: var(--radius); }
+
+/* ── Announcement Cards ────────────────────────────────── */
+.announcement-card { transition: transform .2s, box-shadow .2s; }
+.announcement-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+
+/* ── Alerts ────────────────────────────────────────────── */
+.alert { border-radius: .75rem; }
+
+/* ── Responsive ────────────────────────────────────────── */
+@media (max-width: 991px) {
+    .sidebar { display: none !important; }
+    .main-content { padding: 1rem !important; }
+}
+@media (max-width: 576px) {
+    .hero-gradient h1 { font-size: 1.5rem; }
+    .role-icon { width: 56px; height: 56px; font-size: 1.4rem; }
+}

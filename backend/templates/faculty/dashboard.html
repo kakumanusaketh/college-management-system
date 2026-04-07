@@ -1,0 +1,71 @@
+{% extends "faculty/base.html" %}
+{% block title %}Faculty Dashboard — CMS{% endblock %}
+{% block content %}
+<h2 class="fw-bold mb-1"><i class="bi bi-speedometer2 me-2 text-success"></i>Welcome, {{ name }}</h2>
+<small class="text-secondary">Your teaching overview</small>
+
+<!-- Stats -->
+<div class="row g-3 mt-3 mb-4">
+    <div class="col-6 col-lg-4">
+        <div class="card stat-card border-0 text-center py-4">
+            <div class="stat-icon mx-auto mb-2" style="background:rgba(16,185,129,.12);color:#10b981;"><i class="bi bi-journal-bookmark-fill"></i></div>
+            <h2 class="fw-bold mb-0">{{ total_courses }}</h2>
+            <small class="text-secondary">Assigned Courses</small>
+        </div>
+    </div>
+    <div class="col-6 col-lg-4">
+        <div class="card stat-card border-0 text-center py-4">
+            <div class="stat-icon mx-auto mb-2"><i class="bi bi-people-fill"></i></div>
+            <h2 class="fw-bold mb-0">{{ total_students }}</h2>
+            <small class="text-secondary">Total Students</small>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row g-3 mb-4">
+    <div class="col-auto"><a href="{{ url_for('faculty.attendance') }}" class="btn btn-outline-success"><i class="bi bi-clipboard-check me-1"></i>Mark Attendance</a></div>
+    <div class="col-auto"><a href="{{ url_for('faculty.analytics') }}" class="btn btn-outline-primary"><i class="bi bi-graph-up me-1"></i>View Analytics</a></div>
+    <div class="col-auto"><a href="{{ url_for('faculty.announcements_add') }}" class="btn btn-outline-warning"><i class="bi bi-megaphone me-1"></i>Post Announcement</a></div>
+</div>
+
+<!-- My Courses -->
+<h4 class="fw-semibold mb-3"><i class="bi bi-book me-2"></i>My Courses</h4>
+{% if courses %}
+<div class="row g-3 mb-5">
+    {% for c in courses %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="fw-semibold mb-1">{{ c.name }}</h5>
+                <p class="text-secondary small mb-3">Sem {{ c.semester }} · {{ c.academic_year }}</p>
+                <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2">
+                    <i class="bi bi-people-fill me-1"></i>{{ c.student_count }} Students
+                </span>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="text-muted">No courses assigned yet.</p>
+{% endif %}
+
+<!-- My Announcements -->
+{% if announcements %}
+<h4 class="fw-semibold mb-3"><i class="bi bi-megaphone me-2"></i>My Recent Announcements</h4>
+<div class="row g-3">
+    {% for a in announcements %}
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm announcement-card">
+            <div class="card-body">
+                <span class="badge bg-primary bg-opacity-10 text-primary mb-2"><i class="bi bi-calendar3 me-1"></i>{{ a['date'] }}</span>
+                <h6 class="fw-semibold">{{ a['title'] }}</h6>
+                <p class="text-secondary small mb-0">{{ a['content'][:100] }}{% if a['content']|length > 100 %}...{% endif %}</p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

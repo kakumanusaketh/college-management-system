@@ -1,0 +1,31 @@
+{% extends "admin/base.html" %}
+{% block title %}Registrations — CMS{% endblock %}
+{% block content %}
+<h2 class="fw-bold mb-1"><i class="bi bi-clipboard-check me-2 text-primary"></i>Registrations</h2>
+<small class="text-secondary">{{ registrations|length }} total registrations</small>
+
+<div class="card border-0 shadow-sm mt-4">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr><th>#</th><th>Student</th><th>Username</th><th>Course</th><th>Semester</th></tr>
+                </thead>
+                <tbody>
+                    {% for r in registrations %}
+                    <tr>
+                        <td>{{ r['id'] }}</td>
+                        <td class="fw-medium">{{ r['student_name'] }}</td>
+                        <td><code>{{ r['student_username'] }}</code></td>
+                        <td>{{ r['course_name'] }}</td>
+                        <td><span class="badge bg-primary bg-opacity-10 text-primary">Sem {{ r['semester'] }}</span></td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="5" class="text-center py-4 text-muted">No registrations found.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

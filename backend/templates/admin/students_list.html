@@ -1,0 +1,44 @@
+{% extends "admin/base.html" %}
+{% block title %}Manage Students — CMS{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-0"><i class="bi bi-people me-2 text-primary"></i>Students</h2>
+        <small class="text-secondary">{{ students|length }} total students</small>
+    </div>
+    <a href="{{ url_for('admin.students_add') }}" class="btn btn-primary"><i class="bi bi-person-plus me-1"></i>Add Student</a>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr><th>#</th><th>Name</th><th>Email</th><th>Username</th><th>Age</th><th>Mobile</th><th>Address</th><th class="text-end">Actions</th></tr>
+                </thead>
+                <tbody>
+                    {% for s in students %}
+                    <tr>
+                        <td>{{ s['id'] }}</td>
+                        <td class="fw-medium">{{ s['name'] }}</td>
+                        <td>{{ s['email'] }}</td>
+                        <td><code>{{ s['username'] }}</code></td>
+                        <td>{{ s['age'] or '-' }}</td>
+                        <td>{{ s['mobile'] or '-' }}</td>
+                        <td>{{ s['address'] or '-' }}</td>
+                        <td class="text-end">
+                            <a href="{{ url_for('admin.students_edit', id=s['id']) }}" class="btn btn-sm btn-outline-primary me-1"><i class="bi bi-pencil"></i></a>
+                            <form method="POST" action="{{ url_for('admin.students_delete', id=s['id']) }}" class="d-inline" onsubmit="return confirm('Delete this student?')">
+                                <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="8" class="text-center py-4 text-muted">No students found.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

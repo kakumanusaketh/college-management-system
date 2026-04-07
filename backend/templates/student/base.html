@@ -1,0 +1,48 @@
+{# Student sidebar layout #}
+{% extends "base.html" %}
+
+{% block layout %}
+<div class="d-flex">
+    <aside class="sidebar sidebar-student d-none d-lg-block">
+        <div class="sidebar-header sidebar-header-student">
+            <i class="bi bi-person-badge-fill me-2"></i>Student Portal
+        </div>
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('student.dashboard') }}" class="sidebar-link {% if request.endpoint == 'student.dashboard' %}active{% endif %}">
+                <i class="bi bi-speedometer2"></i> Dashboard
+            </a>
+            <a href="{{ url_for('student.available_courses') }}" class="sidebar-link {% if request.endpoint == 'student.available_courses' %}active{% endif %}">
+                <i class="bi bi-journal-bookmark"></i> Available Courses
+            </a>
+            <a href="{{ url_for('student.my_courses') }}" class="sidebar-link {% if request.endpoint == 'student.my_courses' %}active{% endif %}">
+                <i class="bi bi-bookmark-check"></i> My Courses
+            </a>
+            <a href="{{ url_for('student.attendance') }}" class="sidebar-link {% if request.endpoint == 'student.attendance' %}active{% endif %}">
+                <i class="bi bi-clipboard-data"></i> Attendance
+            </a>
+            <a href="{{ url_for('student.student_marks') }}" class="sidebar-link {% if request.endpoint == 'student.student_marks' %}active{% endif %}">
+                <i class="bi bi-journal-text"></i> Marks
+            </a>
+            <a href="{{ url_for('student.student_assignments') }}" class="sidebar-link {% if request.endpoint in ['student.student_assignments','student.submit_assignment'] %}active{% endif %}">
+                <i class="bi bi-file-earmark-text"></i> Assignments
+            </a>
+            <a href="{{ url_for('student.announcements') }}" class="sidebar-link {% if request.endpoint == 'student.announcements' %}active{% endif %}">
+                <i class="bi bi-megaphone"></i> Announcements
+            </a>
+            <a href="{{ url_for('student.student_fees') }}" class="sidebar-link {% if request.endpoint == 'student.student_fees' %}active{% endif %}">
+                <i class="bi bi-cash-stack"></i> Fees
+            </a>
+            <a href="{{ url_for('student.library') }}" class="sidebar-link {% if request.endpoint == 'student.library' %}active{% endif %}">
+                <i class="bi bi-book"></i> Library
+            </a>
+            <hr class="sidebar-divider">
+            <a href="{{ url_for('student.logout') }}" class="sidebar-link text-danger">
+                <i class="bi bi-box-arrow-right"></i> Logout
+            </a>
+        </nav>
+    </aside>
+    <main class="main-content flex-grow-1 py-4 px-4">
+        {% block content %}{% endblock %}
+    </main>
+</div>
+{% endblock %}
